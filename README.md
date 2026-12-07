@@ -14,14 +14,14 @@ back as versions.
 <!-- airos-ci:latest-builds:start -->
 ## Latest builds
 
-Built automatically by air/OS CI from commit `cf05de8` on 2026-11-27 ([all files](https://github.com/airos-works/photos/releases/tag/latest)).
+Built automatically by air/OS CI from commit `c4f9a9c` on 2026-12-07 ([all files](https://github.com/airos-works/photos/releases/tag/latest)).
 
 | Architecture | Package |
 |---|---|
-| arm64 | [photos-1.0.0-2-arm64.hpkg](https://github.com/airos-works/photos/releases/download/latest/photos-1.0.0-2-arm64.hpkg) |
-| x86_64 | [photos-1.0.0-2-x86_64.hpkg](https://github.com/airos-works/photos/releases/download/latest/photos-1.0.0-2-x86_64.hpkg) |
+| arm64 | [photos-1.0.0-3-arm64.hpkg](https://github.com/airos-works/photos/releases/download/latest/photos-1.0.0-3-arm64.hpkg) |
+| x86_64 | [photos-1.0.0-3-x86_64.hpkg](https://github.com/airos-works/photos/releases/download/latest/photos-1.0.0-3-x86_64.hpkg) |
 
-Install with `pkgman install <file>`, or copy the file into `/boot/system/packages`. Haiku SDK: x86_64 hrev60207-2980-ga9b49fa1a7, arm64 hrev60207-2971-g14e061a8f0.
+Install with `pkgman install <file>`, or copy the file into `/boot/system/packages`. Haiku SDK: x86_64 hrev60207-3535-g4a5b8e8253, arm64 hrev60207-3521-g25d0b572fa.
 <!-- airos-ci:latest-builds:end -->
 
 ## What it does

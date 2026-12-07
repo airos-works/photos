@@ -8,8 +8,8 @@ Photos imports from two kinds of sources:
 - **Volumes with a `DCIM` folder**: memory cards in a reader, cameras that
   show up as a disk.
 
-`photos_agent` runs in the background from login and opens Photos when one
-of them is connected.
+The desktop launch daemon starts `photos_agent` when a USB device arrives or
+a volume mounts. The agent opens Photos for a matching camera or card and exits.
 
 ## The pieces
 
@@ -104,22 +104,16 @@ See `src/platform/CameraSource.h`. In short:
 
 ### The agent
 
-`photos_agent` (signature `application/x-vnd.airos-Photos-Agent`, a
-background application) runs a `CameraWatcher`. For an arrival that is not
-"initial", when Photos is not running, it launches
-`application/x-vnd.airos-Photos` with a `'camA'` message (`"key"`,
-`"name"`, `"kind"`, and `"launch"` true). The message reaches Photos'
-`MessageReceived()` before `ReadyToRun()`. When Photos runs, the agent does
-nothing: Photos has its own watcher.
+`data/user_launch/photos_agent` registers the USB and mount events at login.
+The launch daemon passes each new device path or volume root as an argument.
+A device already present at login stays quiet. The agent reads
+`~/config/settings/Photos/agent` on each invocation. Set
+`open_on_connect false` to disable automatic opening.
 
-`~/config/settings/Photos/agent` with the line `open_on_connect false`
-turns it off (read at every arrival).
-
-`resources/photos_agent.launch` goes into the package as
-`data/user_launch/photos_agent`; it starts `/boot/system/bin/photos_agent`
-at login. launch_daemon reads these files once, when the session starts: on
-the day the package is installed nothing starts the agent until the next
-login, unless Photos (or the package's post-install script) launches it.
+The agent looks up the arriving path using the same camera keys as Photos.
+When it finds a match, it launches `application/x-vnd.airos-Photos` with
+a `'camA'` message carrying `key`, `name`, `kind` and `launch=true`.
+An already-running Photos window handles arrivals with its own watcher.
 
 ## How it was tested
 
@@ -157,12 +151,11 @@ and runs `ptpls` and the agent against them:
 - **Memory card**: reported when mounted, listed (dates from the files'
   times), thumbnails, all copies identical; removal reported. Deleting on a
   card mounted read/write works.
-- **Agent** (`agent-test.sh`, with `fake_photos` standing in for Photos):
-  nothing is opened for a camera that is there when the agent starts; an
-  arrival starts Photos with the message; nothing happens while Photos
-  runs; `open_on_connect false` is honoured; a card that gets mounted
-  starts Photos (`kind` 1); after 15 more arrivals the agent has the same
-  threads and areas.
+- **Agent** on the arm64 QEMU desktop. A camera already connected at login,
+  a disabled preference and a keyboard plugged in beside an existing camera
+  each left Photos closed. A newly attached MTP device and a mounted FAT
+  card with a DCIM directory each opened Photos. The launch log recorded
+  the agent exiting after the event.
 
 ### What air/OS does with a card
 

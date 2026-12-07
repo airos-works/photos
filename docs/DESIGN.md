@@ -95,9 +95,8 @@ up at its next start.
 ## Cameras
 
 `CameraWatcher` reports PTP/MTP devices (USB still-image interfaces, MTP by
-its descriptors) and mounted volumes with a `DCIM` folder. `photos_agent`, a
-background application started with the desktop, runs one and launches Photos
-with the camera's key when something arrives. In Photos the import view opens
+its descriptors) and mounted volumes with a `DCIM` folder. `photos_agent`, started by the launch daemon on a USB or volume arrival, looks up the
+arriving path and launches Photos with the camera's key. In Photos the import view opens
 the device, lists it on a thread, fetches thumbnails, and hands the chosen
 items to the `Importer`. The session stays open while the device's pictures are
 shown: PTP handles are only good for one session.

@@ -95,6 +95,7 @@ public:
 			status_t			Start();
 			void				Stop();
 			std::vector<CameraInfo> Cameras();
+	bool				CameraAtPath(const char* path, CameraInfo& info);
 	// The caller owns the source; NULL if the camera is gone.
 			CameraSource*		CreateSource(const std::string& key);
 

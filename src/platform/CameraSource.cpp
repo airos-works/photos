@@ -918,6 +918,18 @@ public:
 		return cameras;
 	}
 
+	bool CameraAtPath(const char* path, CameraInfo& info)
+	{
+		BAutolock locker(fLock);
+		for (const Entry& entry : fEntries) {
+			if (BPath(entry.path.c_str()) == path) {
+				info = entry.info;
+				return true;
+			}
+		}
+		return false;
+	}
+
 	CameraSource* CreateSource(const std::string& key)
 	{
 		BAutolock locker(fLock);
@@ -1058,6 +1070,13 @@ std::vector<CameraInfo>
 CameraWatcher::Cameras()
 {
 	return fImpl->Cameras();
+}
+
+
+bool
+CameraWatcher::CameraAtPath(const char* path, CameraInfo& info)
+{
+	return fImpl->CameraAtPath(path, info);
 }
 
 
